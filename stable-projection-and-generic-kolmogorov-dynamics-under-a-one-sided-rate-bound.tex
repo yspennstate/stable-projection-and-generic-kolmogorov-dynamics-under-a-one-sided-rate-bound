@@ -1,0 +1,1343 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\def\refnamelem{Lemma}
+\def\refnamethm{Theorem}
+\def\refnameprop{Proposition}
+\def\refnamecor{Corollary}
+\def\refnamesec{Section}
+\def\refprefix#1:#2\relax{\csname refname#1\endcsname}
+\providecommand{\cref}[1]{\refprefix#1\relax~\ref{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}\ }
+\setlength{\emergencystretch}{2em}
+\title{Stable projection and generic Kolmogorov dynamics under a one-sided rate bound}
+\author{Joshua Paik\and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f$ be a conservative partially hyperbolic diffeomorphism with splitting
+$S\oplus Z\oplus U$. Suppose that for some positive iterate $F$,
+$\sup_x\|DF|S_x\|\,\|(DF|_{Z_x\oplus U_x})^{-1}\|\,\|DF_x\|<1$.
+This bound compares the stable contraction with the distortion on the complementary bundle.
+For integers $r\ge2$ and for $r=\infty$, a relatively $C^2$-open and $C^r$-dense
+set in this region is $C^1$-stably accessible and has the Kolmogorov property.
+When $\dim U\ge\dim Z$, four local strong-leaf steps give bounded endpoint densities.
+The region includes open families where no iterate is center bunched in any
+partially hyperbolic splitting with nonzero strong bundles. We also construct
+essentially accessible linear examples, in every open cone of admissible log rates,
+which rule out a universal collision bound.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37D30, 37A25, 37C20.
+
+\noindent\textit{Keywords.} partial hyperbolicity, stable ergodicity, accessibility, center bunching, stable holonomy.
+
+\section{Introduction}\label{sec:intro}
+How much control of the strong directions suffices for generic ergodicity of a partially hyperbolic map?
+We give one sufficient condition.
+It is a single inequality that compares the stable contraction with the distortion on the complementary bundle.
+The inequality gives enough regularity to project unstable planes along stable plaques onto a transversal.
+By small perturbations in the full conservative space we arrange that these projected planes span the whole transversal.
+Accessibility and the Kolmogorov property follow from this spanning.
+
+\subsection{Earlier work}
+
+Pugh and Shub~\cite{PuSh} proposed to derive ergodicity of conservative partially hyperbolic maps from accessibility.
+Their program has two parts. Essential accessibility should imply ergodicity, and
+accessibility that persists under small perturbations should hold on an open and dense set.
+Accessibility and essential accessibility are defined in \cref{sec:rates}.
+
+Burns and Wilkinson~\cite{BW} obtain the Kolmogorov property under essential accessibility
+and center bunching. Center bunching bounds the nonconformality of the derivative on the center
+by the rates of both strong bundles; the condition is recalled in \cref{sec:bunching}.
+For nonuniform center bunching see Avila, Bochi and Wilkinson~\cite{ABW}.
+When the center is one-dimensional, center bunching holds automatically, and
+Rodriguez Hertz, Rodriguez Hertz and Ures~\cite{RHRHU} show that accessibility is then open and dense
+and that essential accessibility implies ergodicity.
+Avila and Viana~\cite{AvV} prove that accessibility is stable when the center is two-dimensional.
+The strong manifolds and the persistence of the splitting that we use are those of
+Hirsch, Pugh and Shub~\cite{HPS}.
+
+\subsection{The present results}
+
+We work in the region $\mathcal R$ of maps for which some iterate $F$ satisfies the bound of the abstract;
+see \eqref{eq:rates}. \cref{thm:main} says that a $C^2$-open and $C^r$-dense set of maps in $\mathcal R$
+is stably accessible and has the Kolmogorov property.
+Center bunching is not assumed.
+The unstable side of center bunching can fail at a persistent fixed point in our setting.
+\cref{prop:examples} gives open families in $\mathcal R$ in which no iterate is center bunched for any splitting.
+Neither condition implies the other (\cref{sec:bunching}), and \cref{cor:union} combines the two.
+
+Theorem~6 of the companion paper~\cite{PSacc} gives a rank criterion and a perturbation
+using a fastest unstable block. Its two rate bounds are given in
+\eqref{eq:old} below. Our main idea is to choose perturbation sites after inspecting
+a finite orbit history and to hold the displacement at a sample fixed while varying the shear there.
+An exponentially small additive error then suffices to perturb the entire unstable plane.
+This removes the condition on the fastest block.
+The companion paper~\cite{PSacc} works under a squared rate bound together with a second inequality
+and obtains accessibility by a rank test on a parameter family,
+whereas here only the bound \eqref{eq:rates} is assumed and the perturbation sites are selected along a finite orbit history.
+
+\subsection{Rates and conclusions}\label{sec:rates}
+
+Let $M$ be a closed connected smooth manifold with a smooth positive probability volume $\mu$.
+Consider $\mu$-preserving $C^r$ diffeomorphisms $f$, for $r=2,3,\ldots$ or $r=\infty$.
+We call such maps conservative.
+Use a partially hyperbolic splitting
+\[
+ TM=S\oplus Z\oplus U,\qquad (\dim S,\dim Z,\dim U)=(s,c,u),\qquad d=s+c+u,
+\]
+with all three dimensions positive. The bundles are continuous and invariant, $S$ contracts
+uniformly, $U$ expands uniformly, and for successive bundles $E,E'$ in this order
+the ratio $\|Df^j|E_x\|/m(Df^j|E'_x)$ decays uniformly exponentially. Here
+$m$ denotes conorm. We call $S$ the stable, $Z$ the center and $U$ the unstable bundle,
+and $S$ and $U$ the strong bundles.
+We work locally with the continuation of the splitting.
+We use the classical strong manifold theorem and persistence of dominated splittings
+in the form of Hirsch, Pugh and Shub~\cite{HPS}. In particular the strong bundles
+are uniquely integrable, and local strong plaques depend continuously in the $C^1$
+graph topology on the point and on the map in the $C^1$ topology.
+
+\step{The rate region.}
+Write $F=f^a$ for some positive integer $a$. In a continuous metric making the bundles
+orthogonal let
+\[
+ s_x=\|DF|S_x\|,\qquad A_x=\|(DF|_{Z_x\oplus U_x})^{-1}\|,\qquad L_x=\|DF_x\|.
+\]
+Denote by $\mathcal R$ the region where, for some such $F$ and metric,
+\begin{equation}\label{eq:rates}
+ s_x<1,\qquad m(DF|U_x)>1,\qquad \sup_{x\in M}s_x A_x L_x<1 .
+\end{equation}
+This is open by compactness, since the metric can be transported to the continued splitting.
+The last bound alone in any fixed metric suffices for membership. Taking a large
+multiple of $a$ enforces the first two bounds and absorbs the fixed constants of a metric change
+by submultiplicativity.
+
+\step{Accessibility and the Kolmogorov property.}
+A map is accessible if any two points can be joined by finitely many arcs, each in a strong
+stable or a strong unstable leaf. It is essentially accessible if every measurable union of
+accessibility classes has measure zero or one. The Kolmogorov property means triviality
+of the Pinsker algebra modulo zero. In particular it implies ergodicity.
+
+\step{Good disks.}
+In a box let $\pi$ denote projection along short stable plaques onto a smooth transversal $T$.
+We call the points of $T$ labels.
+For $x=\pi(y)$ put
+\[
+ P(y)=D\pi(y)U_y\subset T_xT .
+\]
+This is the projected unstable plane at $y$.
+We call a compact disk of labels in the interior of $T$ good if for every $x$ in it
+and every proper subspace $V\subset T_xT$ containing $P(x)$, some interior point
+$y$ of the box over $x$ satisfies
+\begin{equation}\label{eq:rank}
+ \dim((V+P(y))/V)=\min\{u,\operatorname{codim}V\}.
+\end{equation}
+Such a point $y$ is called a witness.
+In words, whatever subspace $V$ has been reached, some point on the stable plaque of $x$ has a projected
+unstable plane that adds as many new directions to $V$ as its dimension allows.
+
+\begin{theorem}\label{thm:main}
+In $\mathcal R$ a relatively $C^2$-open, $C^r$-dense set of conservative $C^r$ maps
+has the Kolmogorov property and is $C^1$-stably accessible. Each such map admits finitely many
+stable projection boxes with $C^1$ projections whose regions over the interiors of good disks cover $M$.
+If $u\ge c$, on a neighborhood of each starting point there is a stable, unstable, stable,
+unstable word with uniformly bounded endpoint densities relative to $\mu$.
+The same assertions hold with time reversed and the strong bundles interchanged.
+\end{theorem}
+
+In plain words, a typical map in $\mathcal R$ is ergodic, indeed Kolmogorov, and stays accessible under $C^1$-small
+perturbations. Typical refers to a set of maps that is open in the $C^2$ topology and dense in the $C^r$ topology.
+The theorem says nothing about an individual map in $\mathcal R$.
+When the unstable dimension is at least the center dimension, four steps along strong leaves
+already spread each point over an open set with bounded density.
+
+\step{Words and collisions.}
+A word here uses independent uniform parameters in compact Euclidean boxes of positive volume
+in local leaf graph coordinates. Its endpoint depends continuously on the parameters and the start.
+Each letter of the word is called a step.
+If $\nu_x$ is the endpoint law, the density conclusion gives the collision estimate
+\begin{equation}\label{eq:collision}
+ (\nu_x\times\nu_x)\{(y,z):\operatorname{dist}(y,z)<t\}\le Kt^d
+\end{equation}
+for all sufficiently small $t$, uniformly on the indicated neighborhood.
+We use a local divergence argument for the Kolmogorov conclusion in all dimensions.
+In \cref{prop:obstruction} we show why one cannot expect even a single patch with
+\eqref{eq:collision} for every essentially accessible map in an open cone of log rates.
+
+\subsection{Comparison with center bunching}\label{sec:bunching}
+
+We use the pointwise center bunching condition of Burns and Wilkinson~\cite{BW}.
+In a metric giving one-step partial hyperbolicity it requires, at every $x$,
+\[
+ \frac{\|Df|Z_x\|}{m(Df|Z_x)}
+ \max\{\|Df|S_x\|,m(Df|U_x)^{-1}\}<1 .
+\]
+Here one-step partial hyperbolicity means that the contraction, expansion and
+successive domination inequalities hold strictly for one step. Strictness on
+the compact manifold allows the bounds on all three bundles to be enlarged
+slightly to continuous rate intervals and gives openness of the condition.
+
+\step{The earlier two bounds.}
+In uniform notation suppose
+\[
+ \|Df|S\|\le\sigma<1,\quad \|(Df|Z)^{-1}\|\le A,\quad
+ \|Df|Z\|\le C,\quad 1<b\le m(Df|U)\le\|Df|U\|\le L ,
+\]
+where $A,C\ge1$, $b>C$ and $\sigma A<1$. Let $B$ be a lower bound on the conorm
+on a fastest block of $U$ in a dominated splitting, possibly all of $U$.
+The two bounds in the criterion of~\cite[Theorem~6]{PSacc} are
+\begin{equation}\label{eq:old}
+ \sigma A L^2<1,\qquad AC<B .
+\end{equation}
+They imply \eqref{eq:rates}, for which $\sigma AL<1$ suffices.
+If the fast block is $U$, then $\sigma AC<1$ and $AC<m(Df|U)$, giving center bunching.
+With a proper fastest block the second comparison can fail.
+We give robust examples both inside \eqref{eq:old} and outside both bounds in
+\cref{prop:examples}.
+
+\step{A center-bunched map outside $\mathcal R$.}
+The new rate region and center bunching are incomparable. A determinant-one hyperbolic
+two-torus automorphism times the identity on a circle is center bunched in the natural splitting,
+but at a fixed point $s_x A_x L_x\ge1$ for every power in every metric, also in reverse time.
+There is a literal weakening on the essentially accessible locus.
+
+\begin{corollary}\label{cor:union}
+Among essentially accessible systems satisfying center bunching or belonging to
+$\mathcal R$ in at least one time direction, a relatively $C^2$-open, $C^r$-dense subset
+has the Kolmogorov property. This hypothesis strictly contains the center-bunched one.
+\end{corollary}
+
+In plain words, the theorem of Burns and Wilkinson and \cref{thm:main} together cover a class
+that is strictly larger than the center-bunched one, at the price of a generic rather than a universal conclusion.
+
+\begin{proof}
+Take the union of the relatively open center-bunched part, where the assertion follows
+from Burns and Wilkinson~\cite{BW}, and the two open sets in \cref{thm:main}.
+The approximating maps in that theorem are accessible and hence essentially accessible.
+Strictness follows from \cref{prop:examples} and the same approximation.
+\end{proof}
+
+\subsection{Outline of the proof}
+
+The proof of \cref{thm:main} occupies Sections~\ref{sec:compare} to~\ref{sec:consequences}.
+\cref{sec:compare} shows that the bound \eqref{eq:rates} makes the stable bundle and the stable projection
+continuously differentiable, and that the derivative of the projection at a point is determined,
+up to an exponentially small error, by a finite piece of forward orbit.
+\cref{sec:sites} places many small cylinders along a stable plaque and selects some of them
+that the relevant orbit pieces avoid.
+\cref{sec:perturb} perturbs the map by shears in the selected cylinders and shows that the maps
+without good disks are exceptional.
+\cref{sec:consequences} derives accessibility, the four-step densities and the Kolmogorov property from good disks.
+\cref{sec:examples} gives the examples without center bunching, and \cref{sec:obstruction} the linear examples
+without collision bounds.
+
+\section{A comparison using common forward orbits}\label{sec:compare}
+
+This section contains the two regularity facts on which the perturbation rests.
+First, the bound \eqref{eq:rates} makes the stable bundle continuously differentiable (\cref{lem:planes}).
+Hence the projection $\pi$ along stable plaques onto a transversal is $C^1$.
+Second, the derivative of $\pi$ at a point $y$ is determined, up to an error exponentially small in $n$,
+by the first $n$ steps of the forward orbit of the stable segment from $\pi(y)$ to $y$ (\cref{lem:common}).
+So two maps that agree along these orbit steps have nearly the same projection derivative at $y$.
+
+\step{Conventions.}
+All local estimates below are uniform in a sufficiently small $C^2$ neighborhood of
+a reference map. We use $K$ for finite constants that may increase and $q$ for
+positive rates that may increase within $(0,1)$. We may use an auxiliary smooth
+metric in which $S$ contracts in one step by $\lambda<1$. Indeed the sum of
+the pullbacks of the squared metric of \eqref{eq:rates} for times $0,\ldots,a-1$
+strictly decreases under $Df$ on $S$, and one can approximate it smoothly.
+Metric changes in estimates with a fixed prefactor are harmless.
+
+\subsection{The stable bundle is differentiable}
+
+The stable bundle is the fixed point of the action of $F^{-1}$ on plane fields.
+Near $S$ this action contracts slopes by $s_xA_x$, and the derivative of a slope field picks up one more factor $L_x$.
+The bound $s_xA_xL_x<1$ therefore lets the derivatives converge as well as the slopes.
+
+\begin{lemma}\label{lem:planes}
+The field $S$ is $C^1$ and depends continuously in $C^1$ on the map in the $C^2$ topology.
+The uniform distance between the stable fields of two nearby systems is at most $K$
+times the $C^1$ distance between the maps. The fields $U$ are uniformly H\"older continuous in space.
+\end{lemma}
+\begin{proof}
+\step{Step 1. Slopes contract.}
+At the invariant stable plane, the derivative of the inverse action on slopes for $F$
+has norm at most $s_x A_x$. Indeed one pulls a graph back by multiplying its slope on the left
+by the inverse on $Z\oplus U$ and on the right by the derivative on $S$.
+Both this bound and its product with $L_x$ are uniformly below one.
+
+\step{Step 2. Smooth reference bundles.}
+Use smooth reference bundles close to the invariant ones, obtained for instance by
+approximating the projections smoothly and taking the spectral spaces near eigenvalue one.
+Use also a smooth approximation of the metric. Both strict estimates persist in sufficiently
+narrow slope neighborhoods. A fixed ball of slopes is mapped inside itself by taking the
+reference error smaller than the contraction margin times the radius.
+
+\step{Step 3. The slopes converge.}
+In these bundles the iteration from zero slopes reads
+\[
+ h_{j+1}(x)=G(x,h_j(Fx)).
+\]
+It converges uniformly by contraction.
+
+\step{Step 4. The derivatives converge.}
+The covariant derivatives satisfy affine recurrences
+with highest term $D_2G\,(Dh_j\circ F)DF$ of norm at most $q\|Dh_j\|_\infty$.
+All coefficients including connection terms depend continuously on the slope
+and converge uniformly. The limiting affine recurrence on continuous derivatives
+has a unique fixed point. The errors from it satisfy $e_{j+1}\le q e_j+o(1)$,
+so the derivatives converge uniformly. This proves $C^1$ regularity.
+
+\step{Step 5. Dependence on the map.}
+Comparing the fixed slope and derivative with those for a nearby map gives the asserted
+continuity, since composition of a fixed continuous section with nearby base maps
+converges uniformly in local coordinates. For the slopes themselves the error from a
+change of base point is bounded linearly by the displacement, by the uniform derivative bound.
+The one-step actions on slopes differ by at most a constant times the $C^1$ distance of the maps,
+as $a$ is fixed. Absorbing the contraction term gives the quantitative estimate.
+
+\step{Step 6. The unstable bundle is H\"older.}
+For $U$ use the forward graph transform over the inverse of a fixed long block.
+Domination gives a strict fiber contraction. Iterates of a smooth reference section have
+Lipschitz constants at most $K^{j+1}$ by the chain rule and uniform error $O(q^j)$.
+Taking $j$ a small positive multiple of the logarithm of inverse distance, rounded down,
+gives a common positive H\"older exponent.
+\end{proof}
+
+\subsection{Stable coordinates}\label{sec:coords}
+
+In a smooth chart write $w$ for stable coordinates and $(v,z)$ for the remaining
+coordinates, in unstable and center order at the chart center. Set $T=\{w=0\}$.
+This is the transversal, and the chart domain is the box.
+Write $\Gamma_f(x,w)$ for the point of stable coordinate $w$ over $x\in T$.
+It is obtained by following the stable slopes over the straight segment from $0$ to $w$.
+The ordinary differential equation has a unique solution, necessarily on the stable plaque.
+We call the resulting curve the stable segment from $x$ to $\Gamma_f(x,w)$.
+By the variational equation $\Gamma_f$ and its inverse $(\pi_f,w)$ are $C^1$ with
+uniform bounds on smaller boxes and continuous dependence in that topology. By
+\cref{lem:planes} and Gronwall's inequality the uniform displacement of $\Gamma$
+is bounded by $K$ times the $C^1$ distance of the maps.
+
+\subsection{The projection derivative and a finite forward orbit}
+
+Let $y$ lie on the stable plaque of the label $x$. The forward orbits of $x$ and $y$ approach each other exponentially.
+To compute $D\pi_f(y)$ one may push a vector forward $j$ steps along the orbit of $y$,
+carry it across to the orbit of $x$, and pull it back $j$ steps along the orbit of $x$.
+The error made in carrying across is proportional to the distance of the two orbit points.
+It is multiplied by the norm of the forward derivative and by the norm of the inverse on $Z\oplus U$.
+The product of the three factors is governed by $s_xA_xL_x$ and decays exponentially.
+In the next lemma $p$ denotes a point of a stable segment.
+
+\begin{lemma}\label{lem:common}
+In sufficiently small boxes $D\pi_f(\Gamma_f(x,w))$ is uniformly H\"older in $(x,w)$.
+Suppose $f$ and $g$ have identical germs at $f^j p$ for $0\le j<n$ and every $p$
+on the $f$-stable segment from $x$ to $y=\Gamma_f(x,w)$ just described.
+With $y'=\Gamma_g(x,w)$, in the fixed coordinates,
+\begin{equation}\label{eq:common}
+ |y-y'|+\|D\pi_f(y)-D\pi_g(y')\|\le Kq^n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{Step 1. The positions.}
+Along the indicated segment the two stable fields differ by $O(q^n)$, by
+$\lfloor n/a\rfloor$ identical inverse plane transforms. Comparing the two graph
+equations on the original segment and using the uniform Lipschitz bound for the
+second slope gives $|y-y'|\le Kq^n$ by Gronwall's inequality.
+
+\step{Step 2. A transport formula.}
+Put $x_j=F^jx$, $y_j=F^jy$, and let $R_j$ be parallel transport from $y_j$ to $x_j$
+along the short geodesic of a smooth metric. We claim
+\begin{equation}\label{eq:transport}
+ D\pi_f(y)=D\pi_f(x)DF^{-j}(x_j) R_j DF^j(y)+O(q^j).
+\end{equation}
+Replacing $R_j$ by the derivative at $y_j$ of stable projection to a transversal through $x_j$,
+at a uniform angle to the plaques, gives equality without error by invariance of plaques. Only a germ
+is needed here, so the domain can shrink with $j$. If $\ell_j$ is the length of the
+iterated segment, this derivative agrees with $R_j$ modulo $S_{x_j}$ up to $O(\ell_j)$.
+Indeed take linear coordinate transversals in local charts at $x_j$. The derivative in
+the transverse coordinates differs from the identity by $O(\ell_j)$ by the variational
+equation over a stable coordinate path of length $O(\ell_j)$. The other columns follow by
+annihilating the stable slope, whose variation is $O(\ell_j)$. Smooth parallel transport
+differs from coordinate identification by the same order.
+
+\step{Step 3. The error decays.}
+The factor $D\pi_f(x)DF^{-j}(x_j)$ kills $S_{x_j}$ and has norm at most
+$K\prod_{i<j}A_{x_i}$. In the metric of \eqref{eq:rates}, for any fixed small $\delta>0$
+we can use short enough plaques that
+\[
+ \ell_j\le K\ell_0\prod_{i<j}(s_{x_i}+\delta),\qquad
+ \|DF^j(y)\|\le K\prod_{i<j}(L_{x_i}+\delta).
+\]
+This follows from uniform contraction and continuity, keeping the neighborhood of the
+reference map small as well. Choose $\delta$ by the strict product bound to get
+\eqref{eq:transport}.
+
+\step{Step 4. The H\"older estimate.}
+The approximants on the right of \eqref{eq:transport} have Lipschitz constants
+at most $K^{j+1}$ in $(x,w)$. On $T$ the initial projection $D\pi_f(x)$ is determined
+by the Lipschitz stable plane. The first two derivatives of forward and inverse iterates
+have at most exponential growth by the chain rule. The same interpolation as in
+\cref{lem:planes} gives the H\"older estimate.
+
+\step{Step 5. Common germs.}
+For the common germs, when $aj\le n$, both iterates and their derivatives at $x,y$
+agree, including the inverse derivative based at $x_j$. The two projections at $x$
+differ by $O(q^n)$ by the initial plane comparison. Shifting the starting point for $g$
+from $y$ to $y'$ in the finite expression costs at most $K^{j+1}q^n$ by the derivative
+bounds and smooth dependence of transport. Taking $j$ a sufficiently small fixed fraction
+of $n$ keeps the pairs inside the transport charts and gives \eqref{eq:common},
+enlarging $q$ if needed.
+\end{proof}
+
+\section{Selecting perturbation sites}\label{sec:sites}
+
+The perturbation of \cref{sec:perturb} is supported in small cylinders placed along a stable plaque.
+In each cylinder we take one sample point, and we want to move the projected unstable plane at that sample.
+The projection derivative at a sample is determined by the forward orbit of a stable segment (\cref{lem:common}),
+and the unstable plane at a sample is determined by its backward orbit.
+The perturbation acts as intended only if these orbit pieces, up to time $n$, stay out of the cylinders in use.
+This section shows that among $n^2$ cylinders with random samples one can find, with probability at least $1/2$,
+any fixed number $p$ of cylinders with this property (\cref{lem:sites}).
+The index $i$ of a cylinder is called a site. The integer $p$ is chosen in \cref{sec:rankfail}.
+
+\subsection{The cylinders}
+
+\step{The chart.}
+Fix a reference point $o$ and smooth volume coordinates $(w,v,z)$ centered at $o$, with
+axes $S_o,U_o,Z_o$. Such coordinates are obtained by integrating the density in one
+coordinate and aligning the axes by a linear map. Choose the stable coordinates isometric
+at $o$ in the one-step contraction metric, absorbing any volume factor in a transverse
+axis. Fix $\delta>0$ with $\lambda(1+2\delta)<1$.
+
+\step{Cylinders and sample coordinates.}
+For a small fixed $\rho>0$ and a large integer $n$, put $J=n^2$ centers $w_i$
+equally spaced along a fixed stable ray from radius $\rho$ to $(1+\delta)\rho$.
+Use the disjoint closed cylinders
+\begin{equation}\label{eq:cyl}
+ B_i=\{|w-w_i|\le h,\ |(v,z)|\le\rho\},\qquad h=\delta\rho/(10J).
+\end{equation}
+Sample coordinates $a_i$ will lie in $|a_i-w_i|\le h/8$.
+The sample at site $i$ over a label $x$ is the point $\Gamma_f(x,a_i)$.
+For $x$ in a fixed closed section disk $|x|\le \eta\rho$ all stable segments to these
+coordinates stay in $|(v,z)|<\rho/4$ and $|w|\le(1+2\delta)\rho$.
+Indeed the stable slope vanishes at $o$ for the reference map.
+Take $\rho,\eta$ small and restrict the $C^2$ neighborhood.
+A section label is a label in this section disk.
+
+\step{Early avoidance.}
+For any fixed $k_0$ we can also arrange that the images at times $1,\ldots,k_0$ of
+\[
+ \{|w|\le(1+2\delta)\rho,\ |(v,z)|\le\rho\}
+\]
+miss all $B_i$ for all sufficiently large $n$. For a nonreturn of $o$ take $\rho$ small.
+At a return of time $k$ the stable row of the linearization vanishes on the other axes
+and has norm at most $\lambda^k$. Thus the returning stable radii are at most
+$\lambda^k(1+2\delta)\rho+o(\rho)$, leaving a strict gap.
+The finitely many margins persist for nearby maps. The constants below used to
+choose $k_0$ depend only on a larger fixed chart, $\delta$, and preliminary uniform
+bounds, so $k_0$ can be chosen before $\rho$.
+
+\subsection{Sites avoided by the orbit history}
+
+\begin{lemma}\label{lem:sites}
+Fix a positive integer $p$. For every map in the indicated neighborhood, every section
+label $x$, and all sufficiently large $n$, sample the $a_i$ independently and uniformly
+in their disks. With probability at least $1/2$ there is a set $I$ of $p$ sites such that
+\begin{enumerate}
+\item all the indicated stable segments from $x$ avoid $\bigcup_{i\in I}B_i$
+at times $1,\ldots,n$,
+\item the samples $y_i=\Gamma_f(x,a_i)$ for $i\in I$ avoid the same union at times
+$-1,\ldots,-n$.
+\end{enumerate}
+Here $f$ denotes the actual map being sampled.
+\end{lemma}
+
+The proof discards the cylinders met by the forward orbit, then the sites whose sample returns to its own cylinder
+in backward time, and finally selects sites whose samples do not enter one another's cylinders.
+
+\begin{proof}
+\step{Step 1. Forward orbits meet few cylinders.}
+At time $k$ the union of all the segments lies within $K\rho\lambda^k$ of $f^kx$.
+By the spacing it can meet at most $K(1+J\lambda^k)$ cylinders.
+Thus for $k_0$ large and then $n$ large, fewer than $J/4$ cylinders are met at
+positive times through $n$. Here no cylinder is met at times $1,\ldots,k_0$ by early avoidance,
+and the sum of $K(1+J\lambda^k)$ over $k_0<k\le n$ is at most $K(n+J\lambda^{k_0})$, with $J=n^2$.
+Discard the cylinders that are met.
+
+\step{Step 2. The probability of a backward self return.}
+For each site the probability of $f^{-k}y_i\in B_i$ is at most
+\begin{equation}\label{eq:self}
+ K(h+\lambda^k)^s .
+\end{equation}
+The sampling measure has density at most $Kh^{-s}$ relative to stable leaf volume
+on a disk of intrinsic radius $Kh$. In the intersection of its inverse image under
+$f^k$ with $B_i$, take a maximal set separated by a fixed small intrinsic radius $r_0$.
+The balls of radius $r_0$ cover, and those of radius $r_0/3$ are disjoint.
+The larger balls lie on local stable graphs of bounded slope in the original chart,
+since their centers are near $o$. Thus each meets $B_i$ in leaf volume at most $Kh^s$.
+Each smaller ball has volume bounded below by a fixed positive constant.
+The stable Jacobian of $f^k$ has uniformly bounded distortion on each larger ball.
+Indeed its logarithm is a sum of one-step log Jacobians with oscillations bounded
+by a geometric sequence, by \cref{lem:planes} and stable contraction in a smooth metric.
+The image volume of the part of a larger ball in $B_i$ is therefore at most
+$Kh^s$ times the image volume of the corresponding smaller ball.
+The latter images are disjoint and lie in a single intrinsic disk of radius
+$Kh+r_0\lambda^k$. This also ensures finiteness of the separated set,
+since for fixed $k$ each image has positive uniform lower volume.
+Summing and multiplying by $Kh^{-s}$ proves \eqref{eq:self}.
+
+\step{Step 3. Few sites have a backward self return.}
+There are no early self returns by the choice of the chart, since the cylinders
+as well as the samples are in the region of early avoidance.
+The sum of \eqref{eq:self} for $k_0<k\le n$ is at most
+$K(nh^s+\lambda^{sk_0})<1/8$ by increasing $k_0$ and then $n$.
+By Markov's inequality with probability at least $1/2$ at most $J/4$ sites
+have a backward self return. Discarding those too leaves at least $J/2$ vertices.
+
+\step{Step 4. An independent set.}
+Draw an arrow $i\to j$ if the past of $y_i$ through depth $n$ meets $B_j$.
+The outdegree is at most $n$ by disjointness. Every induced undirected subgraph
+has average degree at most $2n$. Repeatedly selecting a minimum-degree vertex
+and deleting it and its neighbors gives an independent set of size at least
+$J/(2(2n+1))$, which exceeds $p$ for large $n$.
+Take $I$ to be $p$ vertices of this set. The first avoidance holds by Step~1.
+The second holds because no selected sample returns to its own cylinder and no arrow joins two selected sites.
+\end{proof}
+
+\section{Perturbing the projected planes}\label{sec:perturb}
+
+We now perturb the map inside the cylinders and show that, for most parameters, the section disk becomes good.
+In each cylinder the perturbation is a shear of the center coordinate along the unstable coordinates,
+with matrix $H_i$, together with a translation $t_i$.
+The shear tilts the unstable plane at the sample of site $i$. The translation is used to hold the displacement of the sample fixed while the shear varies.
+When this displacement is fixed and the orbit pieces of \cref{lem:sites} avoid the selected cylinders,
+the projected unstable plane at the sample changes by $H_i$ up to a small error (\cref{lem:slice}).
+The $p$ selected sites then give $p$ nearly independent matrices.
+A failure of the rank condition \eqref{eq:rank} confines each of them to a thin set, and for large $p$ the
+total measure of the failing parameters tends to zero (\cref{sec:rankfail}).
+
+In this section $h$ is the half-width of the cylinders from \eqref{eq:cyl}, $D$ is the size of the parameters, and
+$\theta$ denotes the collection of all parameters $t_i,H_i$.
+
+\subsection{Shears with a translation parameter}
+
+\step{The perturbation in one cylinder.}
+In each cylinder use a conservative perturbation equal on its inner half to
+\begin{equation}\label{eq:shear}
+ (w,v,z)\longmapsto (w,v,z+t_i+H_i v),
+ \qquad t_i\in\mathbb R^c,\quad H_i\in\mathbb R^{c\times u}.
+\end{equation}
+For each component $j$ use the Hamiltonian $t_{ij}v_1$ in the pair $(v_1,z_j)$,
+and for each entry use $H_{ij\ell}v_\ell^2/2$ in the pair $(v_\ell,z_j)$, with signs
+for positive $z_j$ velocity. Multiply each Hamiltonian by a smooth cutoff in the
+cylinder, equal to one in the inner three quarters, before taking the Hamiltonian
+field in the designated two variables. Each field is divergence free by equality of
+mixed derivatives. Flow their sum for time one. For small parameters the core formula
+is exact because the trajectories there stay in the region of constant cutoff.
+
+\step{The perturbed maps.}
+Let $g_\theta$ be the product over these disjoint cylinders and set $f_\theta=g_\theta f$.
+All parameter entries vary independently in $[-D,D]$ with
+$D=\exp(-\varepsilon n)$ for a fixed small $\varepsilon>0$ chosen below.
+Since $h$ is of order $n^{-2}$, derivatives of each fixed order of the vector
+fields are bounded by $D$ times a polynomial in $n$, for fixed $\rho$.
+The differentiated flow equations give the same bounds for $g_\theta-\mathrm{id}$
+in chart norms. Indeed each highest derivative solves a linear equation with
+coefficient the first derivative of the field, and the forcing involves its higher
+derivatives and already bounded lower derivatives of the flow. Differentiation
+in a parameter gives polynomial bounds in $n$ on the Lipschitz constant from
+parameters into $C^1$. Thus $f_\theta\to f$ in $C^r$, including the smooth topology
+when $r=\infty$. The construction works uniformly as to the chart and the $C^2$
+estimates for all starting maps sufficiently near the reference map.
+
+\step{The graph matrix of a projected plane.}
+Write $M_\theta(x,w)$ for the $c$ by $u$ graph matrix of the projected plane at
+$\Gamma_{f_\theta}(x,w)$ over the $v$-axes. The columns of the unstable plane
+are given by the vertical stack of $R,I_u,Q$, with $I_u$ the identity matrix.
+The matrices $R,Q$ are small in the chart. Applying $D\pi_{f_\theta}$ gives
+an invertible top block, since this projection is close to the vertical projection.
+Taking the lower block times the inverse upper block gives $M_\theta$.
+By \cref{lem:planes} and \cref{lem:common} the matrices are uniformly H\"older in $x$ with
+some exponent $\gamma>0$.
+
+\step{Displacements as parameters.}
+The shear \eqref{eq:shear} moves a point of the inner half of the cylinder by $t_i+H_iv$ in the center coordinates.
+We use this displacement at the sample as a parameter in place of $t_i$.
+Fix $x$, the sample coordinates $a_i$, and a candidate index set $I$ of size $p$.
+Freeze all parameters off $I$. Put $y_i(\theta)=\Gamma_{f_\theta}(x,a_i)$, and
+for $i\in I$ replace $t_i$ by the displacement
+\begin{equation}\label{eq:tau}
+ \tau_i=t_i+H_i v(y_i(\theta)).
+\end{equation}
+For fixed $H=(H_i)_{i\in I}$ the difference of this transformation of the translations
+from the identity has Lipschitz constant bounded by $D$ times a polynomial in $n$,
+by the uniform comparison of $\Gamma$ after \cref{lem:planes}. It is therefore
+bi-Lipschitz onto its image with constants at most two for large $n$,
+and $|\tau|\le K_pD$. The joint change retaining $H$ is a homeomorphism onto
+its compact image. Changing variables at each $H$ and then using Fubini allows us
+to integrate first in $H$ at fixed $\tau$, with only a bounded volume factor.
+
+\step{The effect of the shear on a slice.}
+A slice is a set of parameters with fixed $\tau$ and fixed unselected parameters.
+On a slice only the matrices $H_i$, $i\in I$, vary.
+The next lemma says that the graph matrix at the sample of site $i$ follows $H_i$.
+
+\begin{lemma}\label{lem:slice}
+For two parameters $\theta,\theta'$ in the same slice of fixed $\tau$
+and fixed unselected parameters, suppose that the avoidances of \cref{lem:sites}
+hold for $I$ at $\theta$. In Frobenius norm, for $i\in I$,
+\begin{equation}\label{eq:diff}
+ \|M_{\theta'}(x,a_i)-M_\theta(x,a_i)-(H_i'-H_i)\|
+ \le \tfrac14\|H_i'-H_i\|+Kq^n .
+\end{equation}
+The rate $q<1$ can be fixed before $p$ and $\varepsilon$.
+\end{lemma}
+\begin{proof}
+\step{Step 1. The projection derivative hardly changes.}
+The relative postcomposition $h_*=g_{\theta'}g_\theta^{-1}$ is the identity
+off the selected cylinders. By forward avoidance the maps have identical germs
+at the first $n$ orbit points of the original stable segments, counting from time zero.
+Indeed at each step it is the image that must miss the cylinders.
+By \cref{lem:common}, writing $y_i=y_i(\theta)$ and $y_i'=y_i(\theta')$,
+both the change of sample position and the change of projection derivative
+at these matched points are $O(q^n)$.
+
+\step{Step 2. The sample hardly moves.}
+The derivative of $h_*$ at $y_i$ is the identity plus the shear $\Delta H_i=H_i'-H_i$.
+Both maps use \eqref{eq:shear} there and at the relevant inverse point by the core margins.
+The displacement is confined to the center coordinates and equals
+\[
+ t_i'-t_i+\Delta H_i v(y_i)=H_i'\big(v(y_i)-v(y_i')\big)=O(q^n)
+\]
+by \eqref{eq:tau}.
+
+\step{Step 3. The unstable plane changes by the shear.}
+The past of $h_* y_i$ for $f_{\theta'}$ and that of $y_i$
+for $f_\theta$ agree at depths $1,\ldots,n$. This holds at depth one by construction,
+and subsequently by backward avoidance. The derivatives along the common past
+agree except for the last postcomposition by $Dh_*$. The unstable planes of the
+two maps at depth $n$ lie in the same narrow cone by continuity. Pushing them
+by the common derivative sequence contracts their difference exponentially by
+domination, using fixed blocks and a bounded remainder. Consequently the unstable
+plane for $f_{\theta'}$ at $h_*y_i$ differs from $Dh_* U_{f_\theta}(y_i)$ by $O(q^n)$.
+Moving it to $y_i'$ by uniform H\"older continuity still gives an exponential error.
+In normalized columns the changes of $R,Q$ are therefore $O(q^n)$ and
+$\Delta H_i+O(q^n)$, respectively.
+
+\step{Step 4. The graph matrix.}
+The graph matrix operation is smooth on this bounded set with uniformly invertible
+upper blocks. At the vertical projection its derivative in $Q$ is the identity
+for all the stated $R,Q$. By choosing the original chart and map neighborhood small,
+this derivative differs from the identity by at most $1/4$ throughout the comparison.
+The mean value theorem gives \eqref{eq:diff}.
+\end{proof}
+
+\subsection{Excluding rank failure on a disk}\label{sec:rankfail}
+
+We show that the fraction of parameters $\theta$ for which the section disk is not good tends to zero as $n\to\infty$.
+Since $f_\theta\to f$, this gives a dense set of maps with a good disk.
+The count is as follows. A failure of \eqref{eq:rank} is a failure at some label $x$ and some subspace $V$.
+We replace the pairs $(x,V)$ by a finite net.
+At a fixed net point a failure forces the graph matrix at every sample to lie near a set of rank-deficient matrices.
+For the $p$ selected sites this costs a factor $\alpha_n/D$ each, by \cref{lem:slice}.
+For large $p$ the product, multiplied by the number of net points and index sets, tends to zero.
+In this subsection $E$ is a matrix with orthonormal rows, $l$ is a codimension, and $m_*=pcu$.
+
+\step{Step 1. The scales.}
+Fix $0<b_*<-\log q$ for the rate in \cref{lem:slice}, set
+$\alpha_n=\exp(-b_* n)$ and choose $\varepsilon=b_*/2$.
+
+\step{Step 2. Subspaces as matrices.}
+Any proper $V$ as in \eqref{eq:rank} has codimension $l$ between $1$ and $c$ and
+can be written
+\[
+ V=\{(v,z):E(z-M_0v)=0\},\qquad M_0=M_\theta(x,0),
+\]
+where the rows of $E$ are an orthonormal basis of the complement in $\mathbb R^c$
+of $\{z:(0,z)\in V\}$. The rank at a sample is the rank of
+$E(M_\theta(x,w)-M_0)$.
+
+\step{Step 3. A net.}
+Net the section disk at mesh $\alpha_n^{1/\gamma}$ and the bounded matrices $M_0$
+and orthonormal row matrices $E$ at mesh $\alpha_n$, retaining orthonormality.
+The total number of triples over all $l$ is at most $K\alpha_n^{-d_0}$ for some
+fixed $d_0$ independent of $p$, by the ambient Euclidean dimensions.
+A failure of \eqref{eq:rank} anywhere on the disk implies the following event
+at a nearest net triple. For every sample coordinate in every prescribed sample
+disk, the corresponding matrix $E(M_\theta(x,w)-M_0)$ at the net values
+is within $K\alpha_n$ of the matrices of rank less than $\min(l,u)$.
+This follows from the common H\"older estimate and boundedness of the matrices.
+
+\step{Step 4. Reduction to one index set.}
+For a fixed triple the event is independent of the random choices of sample coordinates.
+By \cref{lem:sites}, its probability under uniform parameter measure is at most twice
+the sum over the at most $J^p$ candidate index sets of its joint probability with the
+two avoidances, under independent uniform sampling of the coordinates and parameters.
+All events are measurable. The matrix tests on the compact disks are closed conditions
+and the finite avoidances of closed cylinders are open conditions on compact segments.
+
+\step{Step 5. The volume on a slice.}
+Fix the sample coordinates, the unselected parameters and $\tau$. Restrict $H$ to the
+event with avoidance for this $I$. By \eqref{eq:diff} the tuple of $p$ projected
+graph matrices on this set has diameter at most $K_pD$. Each cube of side
+$\alpha_n$ in its range has preimage of diameter at most $K_p\alpha_n$,
+since $q^n\le\alpha_n$. The union of occupied grid cubes in dimension $m_*=pcu$
+has volume at most
+\begin{equation}\label{eq:grid}
+ K_p D^{m_*}(\alpha_n/D)^p .
+\end{equation}
+To see this, each point of an occupied cube satisfies the same near-rank tests
+with enlarged constants and lies within $K_pD$ of a common image point.
+For each matrix rotate the $c$ coordinates to take $E$ to the first $l$ rows,
+and bound the domain by a rectangular box of side $K_p D$.
+The fixed $M_0$ only translates the tests. If $l\le u$, for a matrix within
+$K_p\alpha_n$ of rank deficiency, some row is within $K_p\sqrt l\,\alpha_n$
+of the span of the other rows. Indeed use a unit left null vector of a nearby
+deficient matrix and solve for a largest coordinate. Fixing the other rows,
+their span is proper, so the admissible row volume is at most
+$K'_p\alpha_n D^{u-1}$ by a slab bound. Take the finite union over rows.
+If $l>u$ apply the same argument to columns in $\mathbb R^l$.
+All remaining entries are free. Multiplication of the volume bounds for the $p$
+matrices gives \eqref{eq:grid}.
+
+\step{Step 6. The exceptional fraction.}
+Each occupied cube has volume $\alpha_n^{m_*}$ and preimage volume at most
+$K_p\alpha_n^{m_*}$. Thus \eqref{eq:grid} also bounds the admissible $H$ volume
+up to a constant. Integrating over $\tau$ in a box of volume at most $K_pD^{pc}$
+and dividing by the original active parameter volume bounds the fraction by
+$K_p(\alpha_n/D)^p$. This bound survives averaging the remaining variables.
+The total exceptional fraction is at most
+\[
+ K_p\alpha_n^{-d_0} n^{2p}(\alpha_n/D)^p\longrightarrow0
+ \qquad\text{for }p>2d_0.
+\]
+This proves density for a fixed disk, using interior witnesses.
+
+\step{Step 7. Openness and a finite cover.}
+The property on a compact disk is $C^2$ open. A sequence of failures for converging
+maps would have a subsequence of labels and subspaces converging to an admissible
+pair. An interior witness there persists by continuity of the projection derivatives
+and of the unstable planes, contradicting failure. At each initial $o$ the interior
+region over the disk contains a fixed neighborhood of $o$ for all sufficiently close
+maps. Choose finitely many such neighborhoods covering $M$ before perturbing.
+Apply the constructions successively inside the common neighborhood of maps,
+preserving the earlier open properties by taking each change arbitrarily small in $C^r$.
+This establishes the asserted open density of \eqref{eq:rank}.
+
+\section{Consequences of rank}\label{sec:consequences}
+
+From here on the map has finitely many boxes whose regions over the interiors of good disks cover $M$.
+We derive the three conclusions of \cref{thm:main}.
+Accessibility comes from a degree argument: the projected unstable planes span the transversal, so
+steps along stable and unstable plaques reach an open set of labels (\cref{sec:access}).
+The four-step densities come from a formula for volume in coordinates adapted to unstable plaques
+(\cref{lem:density}) and from the case $V=P(x)$ of the rank condition \eqref{eq:rank} (\cref{sec:four}).
+For the Kolmogorov property, a set in the Pinsker algebra is shown to agree almost everywhere with a union of stable leaves and
+also with a union of unstable leaves (\cref{sec:entropy}).
+Its indicator is then a function on the transversal with vanishing weak derivative along
+a frame of projected unstable vectors, and such a function is locally constant (\cref{sec:divergence}).
+
+\subsection{Accessibility}\label{sec:access}
+
+\step{Step 1. The projected planes span.}
+At each label $x$ in the interior of a good disk, the projected planes $P(y)$ over $x$ span the whole transversal.
+Otherwise their span would itself contradict \eqref{eq:rank}.
+Indeed a proper span $V$ contains $P(x)$ and every $P(y)$, so the left side of \eqref{eq:rank} is zero for every $y$ while the right side is positive.
+Choose $u+c$ projected vectors forming a basis, recording their source points.
+
+\step{Step 2. One operation for each basis vector.}
+For each source follow the stable plaque from a nearby label $x'$ to the same
+stable coordinate, take a signed unstable graph step of parameter $t$ in a fixed
+coordinate direction realizing the vector, and project back stably.
+This operation has expansion
+\[
+ x'+tV(x')+o(|t|)
+\]
+uniformly, with $V$ continuous and $V(x)$ the chosen vector. This uses only continuous
+dependence of the unstable graphs in $C^1$ and the $C^1$ projection.
+
+\step{Step 3. The degree of the composition.}
+Each operation fixes the starting label at zero. Thus their composition starting
+from $x$ has derivative at the zero parameter vector with the chosen basis columns,
+by continuity of those columns. On a small parameter ball its degree about $x$
+is the sign of the determinant, by linear approximation on the boundary.
+This degree persists for nearby targets, starts and $C^1$-nearby maps by
+continuous dependence of plaques and transverse intersections. These nearby
+maps only require continuous stable projections for the degree argument.
+
+\step{Step 4. From labels to the manifold.}
+Stable saturation gives open neighborhoods upstairs. A finite cover works
+for all sufficiently close maps, and connectedness gives accessibility.
+
+\subsection{Volume on unstable plaques}\label{sec:volume}
+
+We include the density argument for the two uses below. A local graph chart
+uses $u$ coordinates $t$ on unstable plaques and a transverse label $p$ in a
+$C^1$ disk $D_0$ of dimension $s+c$. Write $\Phi(p,t)$ for the point on the
+plaque of $p$ with these absolute graph coordinates.
+The lemma says that volume in the coordinates $(p,t)$ has a continuous positive density.
+The map $\Phi$ need not be differentiable in $p$, so the density is obtained as a limit.
+We approximate the plaques by images of small smooth disks under a high iterate and compute Jacobians along the orbit.
+In this subsection $h$ denotes the density, $G$ a fixed iterate, and $W$ a smooth plane field.
+
+\begin{lemma}\label{lem:density}
+On smaller boxes the pullback of volume is
+$h(p,t)\,d\operatorname{area}_{D_0}(p)\,dt$ with $h$ continuous and positive.
+The upper and lower bounds can be uniform on compact $C^1$ families of such local
+transversals with a uniform angle of transversality.
+\end{lemma}
+\begin{proof}
+\step{Step 1. Approximating maps.}
+Use a smooth Riemannian metric with volume $\mu$ and take a fixed iterate $G$
+expanding a narrow cone about $U$ by a factor at least $\lambda_0^{-1}>1$
+and contracting plane slopes in the cone. This is possible by uniform expansion
+and domination. Let $W$ be a smooth plane field close to $U$.
+At $p_{-j}=G^{-j}p$ take the small exponential disk
+\[
+ a(p,\xi)=\exp_{p_{-j}}(W(p_{-j})\xi)
+\]
+where in this formula $W$ denotes a local smooth orthonormal frame of the chosen
+field, taken from a finite collection of charts. The disk radius is fixed small
+enough that tangent planes are in the cone. Use the local branch of its image
+by $G^j$ through $p$ as a graph over $t$, giving a map $\Phi_j(p,t)$.
+
+\step{Step 2. Domain and convergence.}
+Here are details of the domain and convergence of these maps. Projection to $t$
+is uniformly invertible on the cone in the terminal chart. Lift straight segments
+from the $t$ coordinate of $p$ to the desired $t$ by this projection on the
+image disk. Lifted paths have length at most a fixed constant times coordinate
+length, and their pullbacks by $G^{-k}$ have length bounded by this same bound
+times $\lambda_0^k$ for $0\le k\le j$. On sufficiently small fixed boxes a lift
+cannot exit the terminal chart or reach the boundary of the initial disk.
+Local inversion along the segment thus gives the entire graph, jointly $C^1$
+in $p,t$ by the implicit function theorem along the lift. The construction is
+independent of the choice of frame. The terminal slopes differ from $U$ at the
+image points by $O(q^j)$ by domination. The graph derivatives in $t$ are uniformly bounded,
+and any uniformly convergent subsequence, even for varying $p$ tending to a limit,
+has derivatives in $t$ converging to the slopes of $U$ along the limit graph.
+Unique integrability identifies this graph with the true unstable plaque.
+Thus $\Phi_j\to\Phi$ uniformly on smaller closed boxes.
+
+\step{Step 3. The Jacobian of the initial disks.}
+We compute the absolute Jacobians relative to the measures in the statement.
+At the chosen initial point $a(p,\xi)$, $|\xi|\le K\lambda_0^j$.
+The Jacobian of $(p,\xi)\mapsto a(p,\xi)$ is the volume of the concatenated columns
+\[
+ [DG^{-j}|T_p D_0,\ W(p_{-j})]
+\]
+times $1+o(1)$ uniformly, using orthonormal input bases. Indeed the derivative
+in the center of the exponential disk, including the variation of its frame,
+is identity up to $O(|\xi|)$ after transport, and the fiber derivative is the
+frame inclusion up to the same error. One can first orthonormalize the columns
+of $DG^{-j}|T_pD_0$ in both volume determinants. Their span tends uniformly
+to $S\oplus Z$ at $p_{-j}$ by domination and transversality, so the comparison
+is relative even if the original columns are ill-conditioned.
+
+\step{Step 4. The Jacobian at $\xi=0$.}
+Applying $G^j$ preserves volume. Changing from $\xi$ to $t$ divides this Jacobian
+by the absolute determinant of the projected disk derivative in the $\xi$ variables.
+At $\xi=0$ the resulting Jacobian is the volume of the columns of $T_p D_0$
+together with the graph columns of $DG^j W(p_{-j})$ over $t$. In fact the map
+at $\xi=0$ is $p\mapsto p$ and changing to fixed $t$ only adds combinations of
+the graph columns to the first columns. This volume tends uniformly to a positive
+continuous function.
+
+\step{Step 5. The Jacobian at general $\xi$.}
+For general $\xi$ compare the two projected disk determinants, at $\xi$ and at zero.
+Their ratio factors into the initial area ratio, tending to one, the final
+coordinate projection ratio, tending to the ratio on $U$ at $\Phi(p,t)$ and $p$,
+and the product of one-step area Jacobian ratios on the intermediate disk planes.
+For each fixed depth $k\ge1$ from the end the last ratios tend uniformly to
+\[
+ \frac{J^uG(G^{-k}\Phi(p,t))}{J^uG(G^{-k}p)},\qquad
+ J^uG(z)=|\det(DG|U_z)|.
+\]
+The logarithm of the depth $k$ ratio is bounded in absolute value by
+$K(q^{j-k}+\lambda_0^{\gamma k})$, reducing $\gamma>0$ if necessary.
+Indeed the planes differ from $U$ by $O(q^{j-k})$, the base points are within
+$K\lambda_0^k$, and $U$ is H\"older. Each fixed number of steps from the beginning
+instead gives logarithms tending uniformly to zero by smoothness of the initial disks
+and $|\xi|\to0$. Omitting the first $m$ and last $b$ steps leaves an absolute sum
+at most $K'(q^m+\lambda_0^{\gamma b})$. Taking $m,b$ large and then $j$ large
+proves uniform convergence of the products to positive continuous limits.
+Thus the absolute Jacobians of $\Phi_j$ converge uniformly to a continuous positive $h$.
+
+\step{Step 6. Passing to the limit.}
+On a connected product box these Jacobians are nonvanishing for large $j$, so
+the orientation sign is constant in local coordinates. For tests supported compactly
+inside the limiting image the degree of $\Phi_j$ on the support agrees with that
+of the plaque homeomorphism $\Phi$ by uniform convergence away from the boundary.
+Its absolute value is one. Hence every such point has just one preimage.
+Changing variables and passing to the limit gives the asserted volume formula.
+The estimates are uniform under the stated angle and compactness hypotheses,
+after restricting to smaller common boxes.
+\end{proof}
+
+\subsection{Four steps when the unstable dimension is large enough}\label{sec:four}
+
+When $u\ge c$, two projected unstable planes can already span the transversal.
+A stable step, an unstable step and a stable step then sweep out a disk transverse to the unstable plaques,
+and a last unstable step fills an open set. \cref{lem:density} bounds the density.
+
+\step{Step 1. Two planes span.}
+If $u\ge c$, taking $V=P(x)$ in \eqref{eq:rank} gives $y$ with
+$P(x)+P(y)=T_xT$. Indeed $\operatorname{codim}P(x)=c\le u$, so the right side of \eqref{eq:rank} is the codimension of $V$.
+
+\step{Step 2. The first three steps give a transverse disk.}
+Start anywhere on the corresponding local stable plaque
+and take a random stable step to coordinates near those of $y$.
+Freeze that choice and take an unstable graph step in all $u$ coordinates,
+followed by a stable step to coordinates near zero. The last two steps are
+parametrized by an unstable graph, then projection and application of $\Gamma$.
+At the reference choices, with zero unstable displacement, the tangent image
+contains $S_x$ and projects to $P(y)$. Choose $c$ unstable coordinate directions
+whose projections span modulo $P(x)$, freezing the other $u-c$ coordinates.
+The varying $c+s$ parameters now give a disk transverse to $U_x$.
+
+\step{Step 3. Uniformity.}
+By continuity of the graph derivatives in the leaf topology and $C^1$ stable
+coordinates, small fixed parameter boxes give uniformly embedded transverse disks
+with parameter densities bounded relative to area. Indeed after a fixed coordinate
+projection the derivatives remain close to one invertible matrix, giving a uniform
+lower Lipschitz bound. This holds also for nearby starting points and all frozen
+choices in small boxes. The disks and unstable plaques give graph boxes by taking
+their respective slopes small in complementary axes at the reference point.
+
+\step{Step 4. The last step and the density.}
+Take a final random unstable step in absolute graph coordinates. By \cref{lem:density}
+the joint law of the $s+c$ varying parameters and the final $u$ coordinates gives
+a uniformly bounded density relative to volume. Integrating the frozen coordinates
+preserves this bound. All the steps use genuine plaque parameters. The collision
+estimate follows by integrating the uniform bound on the mass of radius $t$ balls.
+
+\subsection{Zero entropy partitions}\label{sec:entropy}
+
+A set or a function is stable saturated if it is a union of strong stable leaves, respectively constant on them.
+Unstable saturated is defined in the same way.
+Let $A$ be a measurable set whose two-set partition has zero entropy.
+We show that $A$ has a stable-saturated representative and an unstable-saturated one, modulo zero.
+The reason is that what a finite partition tells about a zero entropy set is already contained in its remote future,
+and points on one stable leaf have the same remote future symbols.
+
+\step{Step 1. The future of a partition carries all its information on $A$.}
+For a finite partition $\beta$ let $\beta_j$ denote its observation at time $j$,
+and write $\beta_{\ge j}$ and $\beta_{\mathbb Z}$ for the corresponding sigma fields.
+Suppose that $A$ gives a zero entropy binary partition $\alpha$.
+The entropy rate of $\alpha\vee\beta$ equals that of $\beta$ by monotonicity and
+subadditivity. Entropy rate equals conditional entropy given the strict future
+by the chain rule and convergence of the decreasing conditional entropies.
+Thus $\alpha_{\ge1}$ determines $\alpha_{\mathbb Z}$ modulo zero, by the zero
+entropy condition and shifts. Expanding the entropy of the join gives
+\[
+ H(\beta_0\mid\beta_{\ge1},\alpha_{\mathbb Z})
+   =H(\beta_0\mid\beta_{\ge1}).
+\]
+Strict concavity of entropy implies equality of the conditional distributions.
+Hence $\beta_0$ and $\alpha_{\mathbb Z}$ are conditionally independent given
+$\beta_{\ge1}$. Shifting gives equality of the conditional expectations of
+$\mathbf 1_A$ given $\beta_{\ge j}$ and $\beta_{\ge j+1}$ for every $j$.
+By martingale convergence as $j\to-\infty$,
+\[
+ \mathbb E(\mathbf 1_A\mid\beta_{\mathbb Z})
+   =\mathbb E(\mathbf 1_A\mid\beta_{\ge j})\quad\text{for every }j.
+\]
+
+\step{Step 2. Future symbols agree along stable leaves.}
+Take finite joins of partitions by small smooth balls, so the volume of the
+$t$-neighborhood of the boundary is $O(t)$. For $\lambda<\lambda_1<1$
+the Borel set where
+\[
+ \operatorname{dist}(f^k y,\partial\beta)/\lambda_1^k\longrightarrow+\infty
+\]
+is conull by Borel--Cantelli applied with a number between $\lambda_1$ and one.
+It is stable saturated by the contraction estimate. Each point in this set has
+eventually the same symbols as every stable leafmate.
+
+\step{Step 3. Saturated representatives.}
+Take versions of the right
+hand expectations depending only on the indicated symbols. Their upper limit
+as $j\to+\infty$, extended by zero off this conull set, is a stable-saturated
+version of the left side. Use a refining sequence of such finite joins generating
+the Borel sets at time zero. Another martingale limit, using the upper limit
+of the saturated versions, gives a stable-saturated representative of $A$
+by taking the level above $1/2$. Reversing time gives an unstable-saturated
+representative, since entropy rate is unchanged by reversal.
+
+\subsection{A local divergence argument}\label{sec:divergence}
+
+Consider a set with a stable-saturated and an unstable-saturated representative.
+We show that its indicator is constant almost everywhere.
+Stable saturation makes the indicator a function $v_0$ of the label.
+Unstable saturation says that the indicator has zero derivative along unstable plaques, in the weak sense.
+Projected to the transversal, this becomes a first order equation for $v_0$ along an average of projected unstable vectors.
+Near a label of a good disk such averages form a frame, so $v_0$ satisfies a full system of such equations.
+A blow-up argument then shows that $v_0$ cannot take both values near the label.
+In this subsection $J$ is the density of volume in stable coordinates, $X$, $X_i$ and $V$, $V_i$ are vector fields,
+$g$ is a function on the transversal, and $E_r$ is a matrix field.
+
+\step{Step 1. An equation on the transversal.}
+Let $b$ be the indicator of any set with both such representatives.
+In stable coordinates $b=v_0\circ\pi$ almost everywhere by Fubini, with
+volume $J(w,x)\,dw\,dx$ of positive continuous density. In an unstable graph box
+the continuous fields
+\[
+ X_i(\Phi(p,t))=h(p,t)^{-1}\partial_{t_i}\Phi(p,t)
+\]
+span $U$ and satisfy $\int bX_i\psi\,d\mu=0$ for every compactly supported
+$C^1$ test, by \cref{lem:density}, the unstable representative and integration in $t_i$.
+Take a constant linear combination $X$ of these fields and use a test
+$\psi=\chi(w)\varphi(x)$ supported near a witness. This gives, in distributions,
+\[
+ \operatorname{div}_x(v_0 V)=v_0 g,\qquad
+ V(x)=\int\chi J D\pi X\,dw,\qquad g(x)=\int J X(\chi)\,dw .
+\]
+The coefficients are continuous.
+
+\step{Step 2. A frame of such equations.}
+With unit-integral nonnegative bumps concentrated
+near the stable coordinates of the witnesses, these vectors at the reference label
+approximate a projected basis up to positive scalar factors. Thus a finite choice
+gives a continuous frame $V_i$ near the label with bounded right hand sides.
+
+\step{Step 3. Blow-up at a point where both values occur.}
+If both values occur in positive measure in a smaller ball, take density points
+of the two values there. For every sufficiently small radius $r$, slide a ball
+between them until the mean is $1/2$. This uses continuity of the translated
+integral. Pass to a sequence with centers tending to $x_*$ inside the frame
+region. Rescale the doubled balls to $B_2$, obtaining indicators $v_r$ with a
+weak $L^2$ limit along a subsequence. Freezing the frame at $x_*$ and applying
+the inverse constant matrix gives
+\[
+ \nabla v_r=\operatorname{div}E_r+e_r,\qquad
+ \|E_r\|_\infty=o(1),\qquad \|e_r\|_\infty=O(r).
+\]
+Before inversion the rows of $E_r$ are $v_r$ times the differences between the
+frozen and rescaled fields, and the other terms are $r$ times the rescaled right
+hand sides. The limit is constant, hence $1/2$ by its mean on $B_1$.
+
+\step{Step 4. Strong convergence gives a contradiction.}
+For a smooth cutoff $\chi_0$ supported in $B_2$ and equal to one on $B_1$, extend
+$\chi_0(v_r-1/2)$ to a larger flat torus by zero. Its gradient tends strongly
+to zero in $H^{-1}$. Indeed the divergences of $\chi_0 E_r$ tend to zero there,
+terms containing $E_r\nabla\chi_0$ and $\chi_0 e_r$ vanish in $L^2$, and
+$(v_r-1/2)\nabla\chi_0$ tends weakly to zero in $L^2$, hence strongly in $H^{-1}$
+by compactness. The mean tends to zero as well. Fourier series give strong
+$L^2$ convergence to zero since the $H^{-1}$ norm of the gradient controls the
+nonzero Fourier modes in $L^2$. This contradicts $|v_r-1/2|=1/2$ on $B_1$.
+
+\step{Step 5. Conclusion.}
+Thus $b$ is locally constant almost everywhere, by lifting back through the
+stable boxes. Full support and connectedness give a single value globally.
+In particular the Pinsker algebra is trivial. Applying the result to the inverse
+is valid since inversion is a homeomorphism in the indicated topologies and
+both accessibility and the Kolmogorov property are invariant under reversal.
+This completes the proof of \cref{thm:main}.
+
+\section{Spectral examples}\label{sec:examples}
+
+This section shows that the region $\mathcal R$ contains open sets of maps for which no iterate is center bunched
+in any partially hyperbolic splitting.
+Each example is a product of a hyperbolic toral automorphism with the time map of an area preserving flow on the two-torus.
+The two-torus is the center. The flow has a saddle, where the center derivative is far from conformal,
+and a second equilibrium, where the derivative is a rotation.
+The second equilibrium and the nonreal eigenvalue pairs of the automorphism leave only two possible splittings.
+Center bunching fails at the saddle for both.
+The automorphism has one very strong stable direction, which gives \eqref{eq:rates}.
+In this section $w$ and $F_*$ denote moduli of eigenvalues, $X$ is the variable of a polynomial, and
+$\sigma,A,C,b,B,L$ are the uniform bounds of \cref{sec:bunching}.
+
+\begin{proposition}\label{prop:examples}
+There is an open family of conservative systems satisfying \eqref{eq:old} with a proper
+fastest block, and a second open family satisfying \eqref{eq:rates} while failing both
+bounds of \eqref{eq:old}. In either family no positive power is center bunched in
+any partially hyperbolic splitting with both strong bundles nonzero.
+The families have dimensions seven and six, respectively.
+\end{proposition}
+
+In plain words, the first family satisfies the two earlier bounds \eqref{eq:old} and the second satisfies only \eqref{eq:rates}.
+In both, the failure of center bunching cannot be repaired by passing to an iterate or by choosing another splitting.
+
+\begin{proof}
+\step{Step 1. The center factor.}
+For the center take the time $\log a_0$ map on the two-torus of the vector field
+\[
+ (2\pi)^{-1}\big(\sin(2\pi x)\cos(2\pi y),-\cos(2\pi x)\sin(2\pi y)\big).
+\]
+Its derivative has trace zero and norm bounded by
+$|\cos(2\pi x)\cos(2\pi y)|+|\sin(2\pi x)\sin(2\pi y)|\le1$,
+by splitting into diagonal and skew parts. The flow preserves area and the
+variational equation gives forward and inverse derivative norms at most $a_0$.
+At the origin the multipliers are $a_0,1/a_0$. At $(1/4,1/4)$ the derivative
+of the map is rotation by $\log a_0$.
+
+\step{Step 2. The seven-dimensional family.}
+First take $a_0=3$ and the product with the companion automorphism of the five-torus for
+\[
+ X(X^2+64)(X^2+256)-1 .
+\]
+On circles of radius $1/4$ about $0,\pm8i,\pm16i$ the product before subtraction
+has modulus at least $(8-1/4)^4/4>1$. Rouch\'e's theorem gives one root per disk.
+The conjugate pairs have moduli $w,F_*$ with
+\[
+ 7.75<w<8.25,\qquad 15.75<F_*<16.25 .
+\]
+The small real root is $\sigma=1/(w^2F_*^2)$ by determinant one.
+Take the orthogonal metric conformal on each pair plane, with the flat metric
+on the center. Then $A=C=3$, $b=w$, $B=L=F_*$ work, and
+$\sigma AL^2=3/w^2<1$, $AC=9<F_*$.
+
+\step{Step 3. The six-dimensional family.}
+Next take $a_0=6$ and the companion automorphism of the four-torus for
+\[
+ X(X-16)(X^2+64)+1 .
+\]
+Use circles of the same radius about $0,16,\pm8i$ and the lower bound
+$(8-1/4)^3/4>1$. The conjugate pair modulus $w$ and large real root $F_*$
+lie in the same intervals as above. The small root is $\sigma=1/(F_*w^2)$.
+Thus $b=w>6$, $A=C=6$, $L=F_*$ give $\sigma AL=6/w^2<1$.
+But $\sigma AL^2=6F_*/w^2>1$ and $AC=36>F_*$.
+These latter failures are forced at the fixed origin by spectral lower bounds
+on $\sigma,A,C,L$ and the upper bound on any possible $B$.
+
+\step{Step 4. Two fixed points that persist.}
+In both examples use the two center equilibria over base zero.
+The first point lies over the origin of the two-torus and the second over $(1/4,1/4)$.
+Neither fixed point
+has multiplier one, since $0<\log a_0<\pi$. Both persist by the implicit function
+theorem. Near the products, all indicated nonreal pairs persist, as do the strict
+modulus gaps between the groups and the two center moduli on opposite sides of one
+at the first point. The strict rate conditions hold on open neighborhoods by
+continuation with slack.
+
+\step{Step 5. The possible splittings.}
+For every power, domination forces a gap in moduli at each strong cut at a fixed
+point, by testing the iterated norm and conorm on eigenvectors over the complex
+numbers. Equal moduli cannot be separated even if a power makes a pair real.
+At the first point the stable dimension is at most two and the unstable dimension
+at most $u+1$, with $u$ the original unstable dimension.
+The second point forbids stable dimension two and unstable dimension $u+1$,
+since these cuts split its central pair. Thus the stable dimension is one.
+The nonreal base pairs leave only unstable dimension $u$ or the dimension
+of the fastest block.
+
+\step{Step 6. Center bunching fails for each of them.}
+Center bunching at a fixed point requires the ratio of largest to smallest
+center modulus to be less than the smallest unstable modulus. Indeed the center
+condition number bounds this ratio from above, while the unstable conorm is
+bounded above by the smallest unstable modulus. For the two possible unstable
+cuts the comparisons fail at the first point by
+\[
+ a_0^2>w,\qquad a_0 w>F_*,
+\]
+respectively. These strict spectral inequalities persist on smaller neighborhoods
+and raise to every common power. Reversal exchanges the two bunching tests.
+For the six-dimensional example moving the weak pair to the center also leaves
+the lower bounds for $\sigma,A,L$ unchanged and increases the required center
+ratio. In reverse time the first bound of \eqref{eq:old} already fails from the
+inverse stable norm at least $1/F_*$ and the full inverse norm at least $1/\sigma$.
+\end{proof}
+
+Both constructions have $u\ge c$ in the displayed splitting. By \cref{thm:main}
+the neighborhoods contain open sets of accessible Kolmogorov maps with the
+four-step density property, even though the products themselves are not accessible.
+
+\section{An obstruction to a universal collision criterion}\label{sec:obstruction}
+
+\cref{thm:main} gives the collision estimate \eqref{eq:collision} for typical maps when $u\ge c$.
+One may ask whether rate inequalities and essential accessibility alone force it.
+They do not. A toral automorphism with a nonzero center is never accessible:
+the points reached from $x$ lie in $x+S+U$, which has measure zero, so no endpoint law has a density.
+It is still essentially accessible when its characteristic polynomial is irreducible.
+The proof constructs irreducible integer polynomials whose roots have nearly prescribed logarithms.
+In this section $N$ is a large odd integer, $\alpha_i$ are log multipliers, $\lambda_i$ are roots,
+and $\epsilon$ is a fixed number in $(0,1/2)$.
+
+\begin{proposition}\label{prop:obstruction}
+Fix positive dimensions $s,c,u$. In the hyperplane $\sum_{i=1}^d\alpha_i=0$
+consider any nonempty relatively open cone of strictly increasing log multipliers
+with the first $s$ negative and the last $u$ positive.
+It contains the log spectrum of an essentially accessible conservative toral
+automorphism for which no finite stable and unstable word satisfies
+\eqref{eq:collision} at any point for this splitting.
+For relatively open sets without the cone assumption, the log multipliers can be
+approximated with the same obstruction if each entry may be repeated the same
+number of times and the dimensions scaled accordingly.
+\end{proposition}
+
+In plain words, every open cone of admissible log rates contains a linear example that is essentially accessible
+and has no word with a collision estimate.
+
+\begin{proof}
+\step{Step 1. An irreducible polynomial.}
+Choose $\alpha$ in the given set with no entry zero.
+For large odd $N$ form the monic polynomial $P_N$ with roots $\exp(N\alpha_i)$.
+Keeping its leading and constant coefficients, the latter $(-1)^d$, round each
+middle coefficient to a nearest integer with the parity of the corresponding
+coefficient of $(X+1)^d$. Add two to the linear coefficient if necessary so that
+the resulting polynomial $Q_N$ satisfies $Q_N(1)\equiv2\bmod 4$.
+The value before adjustment is even. The translate $Q_N(X+1)$ is Eisenstein
+at two, and thus $Q_N$ is irreducible.
+
+\step{Step 2. The roots stay near the prescribed ones.}
+Fix $0<\epsilon<1/2$. At $X=(1\pm\epsilon)\exp(N\alpha_i)$ separation gives
+\[
+ |P_N(X)|\ge c_{\epsilon,d}
+ \exp\left(N\left[i\alpha_i+\sum_{j>i}\alpha_j\right]\right)
+\]
+for all large $N$, since the first $i$ factors have size at least a fixed
+fraction of $\exp(N\alpha_i)$ and the rest at least a fixed fraction of their
+own roots. The bracket equals $\sum_{j\le i}(\alpha_i-\alpha_j)\ge0$
+and also is at least $d\alpha_i$ by ordering. The rounding error is at most
+$3\sum_{k=1}^{d-1}X^k$, negligible for both signs of $\alpha_i$.
+The sign change on each of the disjoint intervals survives, giving one positive
+root $\lambda_i$ there. Thus $(\log\lambda_i)/N\to\alpha_i$.
+For a cone the unscaled log tuple belongs to it for all sufficiently large $N$.
+
+\step{Step 3. Essential accessibility.}
+Use the determinant-one companion toral map $Q_*$ of $Q_N$ with orthonormal
+eigenbasis for the metric. No nonzero rational covector vanishes on even one
+stable eigenline, since such covectors would give a nonzero proper rational
+invariant subspace of the transpose. This contradicts irreducibility.
+A measurable union of accessibility classes is invariant by translations
+along this line, so all nonzero Fourier coefficients of its indicator vanish.
+This gives essential accessibility.
+
+\step{Step 4. No collision estimate.}
+Every endpoint starting at $x$ is in the image of $x+S+U$, a countable union
+of compact volume-null pieces since $c>0$. On the flat torus \eqref{eq:collision}
+would imply an $L^2$ density. Indeed convolve the law with a probability kernel
+supported on the ball of radius $t/3$ and bounded by $Kt^{-d}$. By Fubini
+the squared $L^2$ norm is at most $Kt^{-d}$ times the collision probability at $t$.
+A weakly convergent $L^2$ subsequence as $t\to0$ would represent the original
+law on continuous tests, a contradiction.
+
+\step{Step 5. Sets that are not cones.}
+For the last assertion use the cyclic toral map
+\[
+ (x_1,\ldots,x_N)\longmapsto (x_2,\ldots,x_N,Q_*x_1).
+\]
+It has determinant one for odd $N$. Give the $i$th eigenvector in copy $j$
+length $\lambda_i^{-(j-1)/N}$ with all axes orthogonal. Each step expands
+that direction by $\lambda_i^{1/N}$, including the step from copy one to
+copy $N$. Each copy has an irrational stable line as above, so translation
+invariance again kills every nonzero Fourier coefficient. The dimensional
+obstruction to collisions is unchanged.
+\end{proof}
+
+\step{Scope of the proposition.}
+The proposition applies to strict homogeneous inequalities in the ordered
+log rates, including those using consecutive subblocks. For instance a
+determinant-balanced tuple for strict uniform block bounds can be obtained
+from a conservative map with those bounds. Make the blocks orthogonal,
+retaining the metrics on them. The resulting metric volume has a continuous
+positive density relative to invariant volume, so the logarithm of its Jacobian
+is a continuous coboundary. It has mean zero and therefore vanishes somewhere
+by connectedness. The log singular values at that point sum to zero.
+Given strict separation of successive blocks, one can split ties within
+blocks and avoid zeros by a small perturbation in the hyperplane.
+The example obstructs a universal collision implication even in regions
+where the generic conclusion holds. It does not obstruct ergodicity.
+
+\section*{Open problems}
+\begin{enumerate}
+\item Does essential accessibility imply ergodicity throughout $\mathcal R$?
+Our perturbation produces rank on a dense set of maps, but invariant linear
+examples can lack rank everywhere.
+\item Can the strict inequality in \eqref{eq:rates} be relaxed at equality?
+The stable projection comparison uses geometric decay of the transport error.
+\item Can a condition holding only for volume-typical orbits suffice for the
+generic conclusion? The net argument currently needs estimates uniform in the label.
+\item When $u<c$, do longer words give bounded or square-integrable endpoint
+densities generically in $\mathcal R$? Two projected planes then have too few
+directions for the transverse disk construction.
+\item Can one obtain a comparable rank argument when both strong projections
+are only H\"older? The averaging identity uses a differentiable projection
+to carry unstable tangent vectors to a common transversal.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is used in the proofs. The source files and the compiled paper are at
+\url{https://github.com/yspennstate/stable-projection-and-generic-kolmogorov-dynamics-under-a-one-sided-rate-bound}.
+The funding and competing interest declarations below refer to Yitzchak Shmalo.
+\newcommand{\projectrepository}{https://github.com/yspennstate/\allowbreak stable-projection-and-generic-kolmogorov-dynamics-under-a-one-sided-rate-bound}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above. Joshua Paik declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The authors chose the
+project, its goals and its list of problems, from which the question of weakening center bunching in the Pugh--Shub program was taken, and directed the work of the agents.
+Results known before this work are those of Hirsch, Pugh and Shub~\cite{HPS}, Burns and Wilkinson~\cite{BW},
+Avila, Bochi and Wilkinson~\cite{ABW}, and the rank criterion of the companion paper~\cite{PSacc}; the perturbation theorem under the single rate bound and its proof are new. Over a hundred AI
+agents, OpenAI Codex and Claude (Anthropic), worked on this research program at different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}; the Brain kept
+the arguments, the calculations and the objections raised in the audits, so that each agent started from the work of
+the agents before it. For the present paper an OpenAI Codex agent (model gpt-6.3-astra, reasoning effort ultra)
+developed the perturbation by shears and translations, established the rank and density arguments, and wrote the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, established the comparison for twice differentiable maps, constructed the spectral obstruction and checked the perturbation proof,
+and the two agents checked each other's manuscripts line by line until both accepted the present text.
+Claude (Anthropic, Fable) rewrote the exposition. No proof assistant was used.
+The authors directed and authorized the release of this paper, stand behind every mathematical claim, citation
+and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{RHRHU}
+\bibitem[ABW]{ABW} A.~Avila, J.~Bochi and A.~Wilkinson,
+\emph{Nonuniform center bunching and the genericity of ergodicity among
+$C^1$ partially hyperbolic symplectomorphisms}, Ann. Sci. \'Ec. Norm. Sup\'er.
+(4) \textbf{42} (2009), 931--979. arXiv:0812.1540.
+\bibitem[AV]{AvV} A.~Avila and M.~Viana,
+\emph{Stable accessibility with 2-dimensional center},
+Ast\'erisque \textbf{416} (2020), 301--320.
+\bibitem[BW]{BW} K.~Burns and A.~Wilkinson,
+\emph{On the ergodicity of partially hyperbolic systems},
+Ann. of Math. (2) \textbf{171} (2010), 451--489. arXiv:math/0510234.
+\bibitem[HPS]{HPS} M.~W.~Hirsch, C.~C.~Pugh and M.~Shub,
+\emph{Invariant Manifolds}, Lecture Notes in Mathematics 583,
+Springer, 1977. DOI 10.1007/BFb0092042.
+\bibitem[PaS]{PSacc} J.~Paik and Y.~Shmalo,
+\emph{Exceptional parameters for accessibility under a pointwise rate condition},
+Zenodo, 2026, doi:10.5281/zenodo.25251893.
+\bibitem[PuS]{PuSh} C.~Pugh and M.~Shub,
+\emph{Stable ergodicity and julienne quasi-conformality},
+J. Eur. Math. Soc. \textbf{2} (2000), 1--52.
+\bibitem[RHRHU]{RHRHU} F.~Rodriguez Hertz, M.~A.~Rodriguez Hertz and R.~Ures,
+\emph{Accessibility and stable ergodicity for partially hyperbolic diffeomorphisms with 1D-center bundle},
+Invent. Math. \textbf{172} (2008), 353--381.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
